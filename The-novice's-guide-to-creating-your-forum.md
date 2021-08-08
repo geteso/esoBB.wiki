@@ -13,7 +13,7 @@ This section of the article **assumes that you haven't chosen a server yet** but
 Forum software comes with *dependencies* which are libraries (bundles of software) that are necessary for certain functions or features.  This software only has a few.  They're extremely basic.
 
 1. **[Apache](https://apache.org)** or [lighttpd](https://www.lighttpd.net) for serving content.
-2. **[MySQL 5.7](https://www.mysql.com)** as your database management system.
+2. The latest version of **[MySQL](https://www.mysql.com)** as your database management system.
 2. **[PHP 5.3-5.6](https://www.php.net/releases/5_6_0.php)** as version seven is not yet supported.
 3. **PHP-MySQL and PHP-GD** for connecting to the database and uploading avatars, respectively.
 
@@ -39,9 +39,9 @@ sudo service apache2 restart
 ```
 
 ```bash
-# Update libraries and install MySQL 5.7.
+# Update libraries and install MySQL.
 sudo apt-get update
-sudo apt-get install mysql-server-5.7
+sudo apt-get install mysql-server
 
 # Secure your installation of MySQL.  Important for production forums.
 mysql_secure_installation
@@ -118,18 +118,22 @@ mysql -u root -p
 # ^ It'll ask for your MySQL root password.
 
 # Create an account specific to the forum.
-# This is *required* for the forum to access any database in recent version of MySQL.
 # This password will need to satisfy the security requirements you selected earlier.
-# You can name your account whatever you want.  For this example, it's named "esoman."
+# You can name your account whatever you want.  For this example, it's named "esoman".
 CREATE USER 'esoman'@'localhost' IDENTIFIED BY 'password';
 # ^ Replace "password" with the password of your choice.
 # You'll need these credentials in the future, so keep hold of them.
+
+# Modify the account you just created to use native authentication.
+# This form of authentication is currently used by eso and will be updated in the near future.
+# If you are running MySQL 5.7 or earlier, you shouldn't need to do this.  MySQL versions 8.0 or higher will necessitate this.
+ALTER USER 'esoman'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
 
 # Give that account the ability to do stuff.
 GRANT ALL PRIVILEGES ON * . * TO 'esoman'@'localhost';
 
 # Create the database.
-# You can name your database whatever you want.  For this example, it's named "esodb."
+# You can name your database whatever you want.  For this example, it's named "esodb".
 CREATE DATABASE esodb;
 
 # You can exit the shell now.
@@ -144,7 +148,7 @@ By default, the contents of your forum will go in `/var/www/eso/` — the forum 
 # Navigate to the Apache webserver directory.
 cd /var/www
 
-# Make a new directory called "eso."
+# Make a new directory called "eso".
 mkdir eso
 cd eso
 
