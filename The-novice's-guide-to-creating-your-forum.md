@@ -161,7 +161,7 @@ mv eso/* .
 # Make it so the software can write to specific directories.
 chmod 777 avatars plugins skins config install
 cd ..
-chmod eso
+chmod 777 eso
 ```
 
 Now, you should be able to navigate to `123.123.12.12/install` and see the installer.  If so, you've properly installed the forum software and it's all downhill from here.  If not, you should [get support on esoForum].
