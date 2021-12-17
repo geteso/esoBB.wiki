@@ -44,15 +44,16 @@ sudo apt-get update
 sudo apt-get install mysql-server
 
 # Secure your installation of MySQL.  Important for production forums.
-mysql_secure_installation
+sudo mysql_secure_installation
 # ^ This is where you'll create your root password.
 # You'll need your root password in the future, so keep hold of it.
 # For a production forum, you should answer "y" (yes) to each of the prompts.
 ```
 
 ```bash
-# Add the library which has the PHP 5.6 package.
-sudo add-apt-repository ppa:ondrej/php
+# Add the main PPA for stable PHP versions so we can use PHP 5.6...
+# (Support for PHP 7 is on the geteso 2.0 roadmap!)
+sudo LC_ALL=C.UTF-8 add-apt-repository ppa:ondrej/php
 
 # If you get a "command not found" error message, run this first:
 # sudo apt-get install software-properties-common
@@ -78,10 +79,10 @@ It's assumed that you're setting up a production forum.  As a result, it enables
 
 ```bash
 # Disable the default configuration, we're not going to be using it.
-a2dissite /etc/apache2/sites-available/000-default.conf
+sudo a2dissite 000-default.conf
 
 # Let's create a new configuration for our forum.
-nano /etc/apache2/sites-available/eso.conf
+sudo nano /etc/apache2/sites-available/eso.conf
 
 # You should paste the following contents below into your file editor, replacing <domain> with the domain name you plan on using (e.g. "geteso.org").
 DocumentRoot "/var/www/eso"
@@ -105,6 +106,9 @@ CTRL + X;
 Y;
 ENTER
 
+# Enable the configuration we just created.
+sudo a2ensite eso.conf
+
 # Apache needs to be reloaded, putting these changes into effect.
 sudo service apache2 restart
 ```
@@ -114,7 +118,7 @@ Since MySQL has been installed, you can easily create a database.  SQL helps the
 
 ```bash
 # Access the MySQL shell.
-mysql -u root -p
+sudo mysql -u root -p
 # ^ It'll ask for your MySQL root password.
 
 # Create an account specific to the forum.
@@ -149,19 +153,20 @@ By default, the contents of your forum will go in `/var/www/eso/` — the forum 
 cd /var/www
 
 # Make a new directory called "eso".
-mkdir eso
+sudo mkdir eso
 cd eso
 
 # Download the latest release of eso and unzip it.
-git clone https://github.com/geteso/eso.git
+sudo git clone https://github.com/geteso/eso.git
 
 # Move the contents of the download up one level.
-mv eso/* .
+sudo mv eso/* .
+sudo rm -r eso
 
 # Make it so the software can write to specific directories.
-chmod 777 avatars plugins skins config install
+sudo chmod 777 avatars plugins skins config install upgrade
 cd ..
-chmod 777 eso
+sudo chmod 777 eso
 ```
 
-Now, you should be able to navigate to `123.123.12.12/install` and see the installer.  If so, you've properly installed the forum software and it's all downhill from here.  If not, you should [get support on esoForum].
+Now, you should be able to navigate to `123.123.12.12/install` and see the installer.  If so, you've properly installed the forum software and it's all downhill from here.  If not, you should [get help on geteso.org](https://geteso.org).
