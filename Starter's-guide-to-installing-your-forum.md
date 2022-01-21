@@ -11,9 +11,9 @@ This documentation assumes that you are starting from nothing and picking your s
 | --- | --- | --- |
 | *Ubuntu* | 20.04 | ✓ |
 | | 18.04 | ✓ |
-| | 16.04 LTS | ✓ |
+| | 16.04 | ✓ |
 | *Debian* | 11 | ✓ |
-| *Debian* | Raspbian | ✓ |
+| *Debian* | Raspbian | ✓ - [see tutorial!](https://geteso.org/6842/) |
 | *CentOS* | 8 | ☓ |
 
 ### Dependencies
