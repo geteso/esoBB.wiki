@@ -64,11 +64,10 @@ mv eso/* .
 rm -r eso
 
 # Set permissions so that the webserver can read/write to the forum.
-chown -R www-data:www-data /var/www/eso/*
-
-# Set the correct permissions for forum directories to avoid file errors.
+chown -R www-data:www-data avatars plugins skins config install upgrade
 chmod 755 avatars plugins skins config install upgrade
 cd ..
+chown www-data:www-data eso
 chmod 755 eso
 ```
 
@@ -87,7 +86,7 @@ CREATE USER 'esoman'@'localhost' IDENTIFIED BY 'myStrongPassword';
 # Modify the account you just created to use native authentication.
 # This form of authentication is currently used by eso and will be updated in the near future.
 # If you are running MySQL 5.7 or earlier, you shouldn't need to do this.  MySQL versions 8.0 or higher will necessitate this.
-ALTER USER 'esoman'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+ALTER USER 'esoman'@'localhost' IDENTIFIED WITH mysql_native_password;
 
 # Give that account the ability to do stuff.
 GRANT ALL PRIVILEGES ON * . * TO 'esoman'@'localhost';
