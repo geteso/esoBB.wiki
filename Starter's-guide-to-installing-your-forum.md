@@ -80,13 +80,12 @@ mysql_secure_installation
 
 mysql -u root -p
 
-# You can name your account whatever you want.  For this example, it's named "esoman".
-CREATE USER 'esoman'@'localhost' IDENTIFIED BY 'myStrongPassword';
+# MySQL expects our password to be hashed.
+# You'll get a hash that begins with '*' and you can use this to create the user.
+select password('myStrongPassword');
 
-# Modify the account you just created to use native authentication.
-# This form of authentication is currently used by eso and will be updated in the near future.
-# If you are running MySQL 5.7 or earlier, you shouldn't need to do this.  MySQL versions 8.0 or higher will necessitate this.
-ALTER USER 'esoman'@'localhost' IDENTIFIED WITH mysql_native_password;
+# You can name your account whatever you want.  For this example, it's named "esoman".
+CREATE USER 'esoman'@'localhost' IDENTIFIED VIA mysql_native_password BY 'myHashedPassword';
 
 # Give that account the ability to do stuff.
 GRANT ALL PRIVILEGES ON * . * TO 'esoman'@'localhost';
