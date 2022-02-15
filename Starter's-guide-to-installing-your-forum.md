@@ -109,17 +109,20 @@ a2dissite 000-default.conf
 The configuration below should be pasted in a file called `eso.conf` and placed in `/etc/apache2/sites-available` replacing `<domain>` with your domain name or IP address.  If your forum has been installed in another directory than the example provided in this tutorial, you will need to modify parts of this configuration that reference `/var/www/eso`.
 
 #### Apache without SSL
-This configuration assumes that you have not yet created SSL certificates.  For a production forum, it is recommended that you follow the tutorial on creating SSL certificates which includes a modified Apache configuration.  If you are using another web server, you will have to consult the documentation of your software of choice.
+This configuration assumes that you have not yet created SSL certificates.  For a production forum, it is recommended that you follow the tutorial on [creating SSL certificates](https://github.com/geteso/eso/wiki/Setting-up-your-forum-for-HTTPS) which includes a modified Apache configuration.  If you are using another web server, you will have to consult the documentation of your software of choice.
 
 ```bash
 <VirtualHost *:80>
-  ServerName <domain>
-  DocumentRoot "/var/www/eso"
+	ServerName <domain>
+	DocumentRoot "/var/www/eso"
 
-  <Directory "/var/www/eso">
-    AllowOverride all
-    Require all granted
-  </Directory>
+	php_value upload_max_filesize 10M
+	php_value post_max_size 10M
+
+	<Directory "/var/www/eso">
+		AllowOverride all
+		Require all granted
+	</Directory>
 </VirtualHost>
 ```
 
