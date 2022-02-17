@@ -87,12 +87,12 @@ select password('myStrongPassword');
 # You can name your account whatever you want.  For this example, it's named "esoman".
 CREATE USER 'esoman'@'localhost' IDENTIFIED VIA mysql_native_password BY 'myHashedPassword';
 
-# Give that account the ability to do stuff.
-GRANT ALL PRIVILEGES ON * . * TO 'esoman'@'localhost';
-
 # Create the database.
 # You can name your database whatever you want.  For this example, it's named "esodb".
 CREATE DATABASE esodb;
+
+# Give the account you just created database privileges.
+GRANT ALL PRIVILEGES ON esodb.* TO 'esoman'@'localhost';
 
 # You can exit the shell now.
 # You won't need to access the shell for the rest of this installation.
