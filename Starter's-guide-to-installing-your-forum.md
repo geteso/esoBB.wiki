@@ -85,7 +85,7 @@ mysql -u root -p
 select password('myStrongPassword');
 
 # You can name your account whatever you want.  For this example, it's named "esoman".
-CREATE USER 'esoman'@'localhost' IDENTIFIED VIA mysql_native_password BY 'myHashedPassword';
+CREATE USER 'esoman'@'localhost' IDENTIFIED USING mysql_native_password BY 'myHashedPassword';
 
 # Create the database.
 # You can name your database whatever you want.  For this example, it's named "esodb".
