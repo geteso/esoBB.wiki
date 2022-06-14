@@ -9,11 +9,12 @@ This documentation assumes that you are starting from nothing and picking your s
 
 | Operating system | Version | Has it been tested? |
 | --- | --- | --- |
-| *Ubuntu* | 20.04 | ✓ |
-| | 18.04 | ✓ |
-| | 16.04 | ✓ |
-| *Debian* | 11 | ✓ |
-| *Debian* | Raspbian | ✓ - [see tutorial!](https://geteso.org/6842/) |
+| *Ubuntu* | 20.04 (focal) | ✓ |
+| *Ubuntu* | 18.04 (bionic) | ✓ |
+| *Ubuntu* | 16.04 (xenial) | ✓ |
+| *Debian* | 11 (bullseye) | ✓ |
+| *Debian* | 10 (buster) | ✓ |
+| *Raspbian* | ? | ✓ - [see tutorial!](https://archive.geteso.org/6842/) |
 | *CentOS* | 8 | ☓ |
 
 ### Dependencies
@@ -134,4 +135,4 @@ a2enmod rewrite
 systemctl restart apache2
 ```
 
-Now, you should be able to navigate to `<domain>/install` and see the installer.  If so, you've properly installed the forum software and it's all downhill from here.  If not, you should [get help on geteso.org](https://geteso.org).
+Now, you should be able to navigate to `<domain>/install` and see the installer.  If so, you've properly installed the forum software and it's all downhill from here.  If not, you should [get help on geteso.org](https://forum.geteso.org).
