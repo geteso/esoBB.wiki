@@ -1,8 +1,8 @@
-eso (geteso.org's forum software) is a fork of esoTalk that is lightweight, extensible and easy to set up.  It is designed to work with Apache out of the box but can work with nginx or your own web server while falling back to non-rewrite URLs, though anybody can change this behavior by modifying the software.  One drawback that currently exists with the software is that it relies on PHP ^5.6, and it is on our roadmap to migrate however for the time being no distribution should run into an issue with version 5.
+esoBB is a fork of esoTalk that is lightweight, extensible and easy to set up.  It is designed to work with Apache out of the box but can work with nginx or your own web server while falling back to non-rewrite URLs, though anybody can change this behavior by modifying the software.  One drawback that currently exists with the software is that it relies on PHP ^5.6, and it is on our roadmap to migrate however for the time being no distribution should run into an issue with version 5.
 
 Over the years I have simplified the documentation for this forum software so that it has become easier to install for novice users, and in theory the process of creating your forum should be a matter of copying the instructions laid out in this page.  That being said, one should *not* get in the habit of "copying and pasting" commands that they read on the Internet for reasons I hope are obvious, and it is equally important that you understand the purpose of each command you are executing.
 
-If you have any questions about the documentation offered about this software then you are more than welcome to join the mother forum [geteso.org](https://geteso.org/) where I, if not others, will be happy to provide support regarding this software.  Perhaps you are reading this at some later date when my forum no longer exists in which case you may contact me using the address [grntbg@gmail.com](mailto:grntbg@gmail.com).
+If you have any questions about the documentation offered about this software then you are more than welcome to join the [support forum](https://forum.geteso.org/) where I, if not others, will be happy to provide support regarding this software.  Perhaps you are reading this at some later date when my forum no longer exists in which case you may contact me using the address [contact@geteso.org](mailto:contact@geteso.org).
 
 ### Picking an operating system
 This documentation assumes that you are starting from nothing and picking your server for the purpose of hosting a forum.  It is somewhat egotistical of me to think this however there is no real way to write radio instructions from another point of view.
@@ -23,7 +23,7 @@ Forum software comes with *dependencies* which are libraries (bundles of softwar
 * MySQL `5.7` or greater (the latest version is recommended) or MariaDB `10` or higher.
 * Apache or your own web server, though additional configuration is required.
 * `curl`
-* `git`
+* `unzip`
 
 #### Example dependency installation
 The commands you see below are an example of how you might install the dependencies listed above.  Your operating system might require a different set of packages.
@@ -43,7 +43,7 @@ apt update
 apt-add-repository universe
 
 # Install the dependencies we need.
-apt -y install php5.6 php5.6-{gd,mysql,mbstring} mariadb-server apache2 git
+apt -y install php5.6 php5.6-{gd,mysql,mbstring} mariadb-server apache2 unzip
 ```
 
 ### Installing the software
@@ -58,14 +58,11 @@ As such, the contents of your forum will go in `/var/www/eso/` — the forum *ca
 
 ```bash
 # Download the latest release of eso and unzip it.
-git clone https://github.com/geteso/eso.git
-
-# Move the contents of the download up one level.
-mv eso/* .
-rm -r eso
+wget https://github.com/geteso/eso/releases/download/1.0.0d1/1.0.0d1.tar.gz
+unzip 1.0.0d1.tar.gz
 
 # Set permissions so that the webserver can read/write to the forum.
-chown -R www-data:www-data avatars plugins skins config install upgrade
+chown www-data:www-data avatars plugins skins config install upgrade
 chmod 755 avatars plugins skins config install upgrade
 cd ..
 chown www-data:www-data eso
@@ -86,7 +83,7 @@ mysql -u root -p
 select password('myStrongPassword');
 
 # You can name your account whatever you want.  For this example, it's named "esoman".
-CREATE USER 'esoman'@'localhost' IDENTIFIED USING mysql_native_password BY 'myHashedPassword';
+CREATE USER 'esoman'@'localhost' IDENTIFIED WITH mysql_native_password USING 'myHashedPassword';
 
 # Create the database.
 # You can name your database whatever you want.  For this example, it's named "esodb".
@@ -116,14 +113,16 @@ This configuration assumes that you have not yet created SSL certificates.  For 
 <VirtualHost *:80>
 	ServerName <domain>
 	DocumentRoot "/var/www/eso"
-
-	php_value upload_max_filesize 10M
-	php_value post_max_size 10M
-
 	<Directory "/var/www/eso">
-		AllowOverride all
+		Options Indexes FollowSymLinks MultiViews
+		AllowOverride All
 		Require all granted
 	</Directory>
+	<IfModule mod_rewrite.c>
+		RewriteEngine On
+		RewriteCond %{REQUEST_FILENAME} !-f
+		RewriteRule ^(.*)$ index.php/$1 [QSA,L]
+	</IfModule>
 </VirtualHost>
 ```
 
