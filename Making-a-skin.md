@@ -1,4 +1,4 @@
-Skins let you modify your forum's visual appearance.
+Skins let you modify your forum's visual appearance..
 
 ### Creating a new skin file
 All skins are stored within the `skins/` folder, so to create a new one just make a new folder in there. Within that, `skin.php` contains the code that'll actually make the skin work. Looking at Plastic's `skin.php` file, it adds CSS files with `$this->eso->addCSS()`.
